@@ -37,4 +37,20 @@ struct hire_date
     int year;
 };
 
+struct employee
+{
+    int id;
+    struct name name;
+    struct address address;
+    struct hire_date hire_date;
+    char department[32];
+    char status[16];
+    double salary;
+    char email[64];
+    char phone[20];
+};
+
+void print_name(struct name n);       // simple function for printing the name of the employee
+void print_address(struct address a); // simple function for printing the address of an employee
+
 #endif
