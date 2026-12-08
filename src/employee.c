@@ -3,12 +3,12 @@
 #include <stdio.h>
 #include "../include/employee.h"
 
-void print_name(struct name n)
+void print_name(struct Name n)
 {
     printf("Name: %s %s\n", n.first, n.last);
 }
 
-void print_address(struct address a)
+void print_address(struct Address a)
 {
     printf("Address: %s\n", a.line);
     printf("City: %s\n", a.city);

@@ -18,19 +18,19 @@ My attributes for the employee will be:
 9. phone
 */
 
-struct name
+struct Name
 {
     char first[32];
     char last[32];
 };
-struct address
+struct Address
 {
     char line[64];
     char city[32];
     char country[32];
     char zip[16];
 };
-struct hire_date
+struct Hire_date
 {
     int day;
     int month;
@@ -55,12 +55,12 @@ enum Status
     RESIGNED,
     TERMINATED
 };
-struct employee
+struct Employee
 {
     int id;
-    struct name name;
-    struct address address;
-    struct hire_date hire_date;
+    struct Name name;
+    struct Address address;
+    struct Hire_date hire_date;
     enum Department department;
     enum Status status;
     double salary;
@@ -68,7 +68,7 @@ struct employee
     char phone[20];
 };
 
-void print_name(struct name n);       // simple function for printing the name of the employee
-void print_address(struct address a); // simple function for printing the address of an employee
+void print_name(struct Name n);       // simple function for printing the name of the employee
+void print_address(struct Address a); // simple function for printing the address of an employee
 
 #endif
