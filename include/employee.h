@@ -36,7 +36,7 @@ struct Hire_date
     int month;
     int year;
 };
-
+// added emums and moved the employee struct down due to that
 enum Department
 {
     HR,
@@ -55,7 +55,7 @@ enum Status
     RESIGNED,
     TERMINATED
 };
-struct Employee
+typedef struct
 {
     int id;
     struct Name name;
@@ -66,7 +66,7 @@ struct Employee
     double salary;
     char email[64];
     char phone[20];
-};
+} Employee;
 
 void print_name(struct Name n);       // simple function for printing the name of the employee
 void print_address(struct Address a); // simple function for printing the address of an employee

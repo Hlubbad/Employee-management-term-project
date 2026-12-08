@@ -1,7 +1,8 @@
 #ifndef DATABASE_H
 #define DATABASE_H
-
 #include "employee.h"
+
+typedef struct Database Database;
 
 struct Database
 {
