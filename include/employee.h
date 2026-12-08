@@ -37,14 +37,32 @@ struct hire_date
     int year;
 };
 
+enum Department
+{
+    HR,
+    IT,
+    FINANCE,
+    MARKETING,
+    SALES,
+    OPERATIONS
+};
+
+enum Status
+{
+    ACTIVE,
+    ON_LEAVE,
+    SUSPENDED,
+    RESIGNED,
+    TERMINATED
+};
 struct employee
 {
     int id;
     struct name name;
     struct address address;
     struct hire_date hire_date;
-    char department[32];
-    char status[16];
+    enum Department department;
+    enum Status status;
     double salary;
     char email[64];
     char phone[20];

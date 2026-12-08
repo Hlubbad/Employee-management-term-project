@@ -1,8 +1,6 @@
 // this file contains the functions for the project
 
-#include "employee.h"
 #include <stdio.h>
-
 #include "../include/employee.h"
 
 void print_name(struct name n)
