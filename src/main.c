@@ -1,6 +1,7 @@
 #include "../include/database.h"
 #include "../include/input.h"
 #include <stdio.h>
+#include "../include/storage.h"
 
 // Function declarations.
 void add_employee_menu(Database *database);
@@ -14,6 +15,14 @@ int main(void)
     if (database == NULL)
     {
         printf("Could not create database.\n");
+        return 1;
+    }
+
+    // Load the saved data
+    if (load_database(database) == 0)
+    {
+        printf("Could not load employees.\n");
+        free_database(database);
         return 1;
     }
 
@@ -45,6 +54,12 @@ int main(void)
             break;
 
         case 0:
+            // Save
+            if (save_database(database) == 0)
+            {
+                printf("Could not save employees.\n");
+            }
+
             printf("Exiting program.\n");
             break;
 
@@ -77,39 +92,39 @@ void add_employee_menu(Database *database) // reading the employee information a
     } while (employee.id <= 0);
 
     // Read the name
-    if (read_text("Enter first name: ", employee.name.first,
-                  sizeof(employee.name.first)) == 0)
+    if (read_required_text("Enter first name: ", employee.name.first,
+                           sizeof(employee.name.first)) == 0)
     {
         return;
     }
 
-    if (read_text("Enter last name: ", employee.name.last,
-                  sizeof(employee.name.last)) == 0)
+    if (read_required_text("Enter last name: ", employee.name.last,
+                           sizeof(employee.name.last)) == 0)
     {
         return;
     }
 
-    // Read the address
-    if (read_text("Enter address line: ", employee.address.line,
-                  sizeof(employee.address.line)) == 0)
+    // Read the address.
+    if (read_required_text("Enter address line: ", employee.address.line,
+                           sizeof(employee.address.line)) == 0)
     {
         return;
     }
 
-    if (read_text("Enter city: ", employee.address.city,
-                  sizeof(employee.address.city)) == 0)
+    if (read_required_text("Enter city: ", employee.address.city,
+                           sizeof(employee.address.city)) == 0)
     {
         return;
     }
 
-    if (read_text("Enter country: ", employee.address.country,
-                  sizeof(employee.address.country)) == 0)
+    if (read_required_text("Enter country: ", employee.address.country,
+                           sizeof(employee.address.country)) == 0)
     {
         return;
     }
 
-    if (read_text("Enter ZIP code: ", employee.address.zip,
-                  sizeof(employee.address.zip)) == 0)
+    if (read_required_text("Enter ZIP code: ", employee.address.zip,
+                           sizeof(employee.address.zip)) == 0)
     {
         return;
     }

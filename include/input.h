@@ -22,4 +22,7 @@ int validate_phone(const char *phone);
 // Checks whether an email address is valid.
 int validate_email(const char *email);
 
+// Reads non empty text without the separator character.
+int read_required_text(const char *prompt, char *text, int size);
+
 #endif

@@ -198,7 +198,7 @@ int validate_email(const char *email)
     // Search for the @ character and reject whitespace.
     for (int i = 0; i < length; i++)
     {
-        if (email[i] == ' ' || email[i] == '\t')
+        if (email[i] == ' ' || email[i] == '\t' || email[i] == '|')
         {
             return 0;
         }
@@ -223,4 +223,25 @@ int validate_email(const char *email)
     }
 
     return 1;
+}
+
+// Reads text until it is valid.
+int read_required_text(const char *prompt, char *text, int size)
+{
+    while (1)
+    {
+        if (read_text(prompt, text, size) == 0)
+        {
+            return 0;
+        }
+
+        if (text[0] == '\0' || strchr(text, '|') != NULL)
+        {
+            printf("This field cannot be empty or contain '|'.\n");
+        }
+        else
+        {
+            return 1;
+        }
+    }
 }
